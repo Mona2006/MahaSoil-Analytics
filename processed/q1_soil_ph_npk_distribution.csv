@@ -1,0 +1,13 @@
+nutrient_name,nutrient_level,value,Percentage
+Nitrogen,High,10633,1.46
+Nitrogen,Low,626707,85.84
+Nitrogen,Medium,92733,12.7
+Phosphorus,High,183122,25.07
+Phosphorus,Low,157425,21.55
+Phosphorus,Medium,390006,53.39
+Potassium,High,485292,66.41
+Potassium,Low,31444,4.3
+Potassium,Medium,213963,29.28
+Soil Ph,Acidic,17354,2.38
+Soil Ph,Alkaline,17505,2.4
+Soil Ph,Neutral,694774,95.22

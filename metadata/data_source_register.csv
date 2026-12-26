@@ -1,0 +1,2 @@
+Source_ID,Source_Name,Publisher,Source_URL,Dataset_Name,File_Name,Data_Type,Geographic_Coverage,Time_Period,Original_Units,Licence,Download_Date,Processing_Notes
+SRC001,Soil Health Card Legacy Dashboard,"Ministry of Agriculture and Farmers Welfare, Government of India",https://soilhealth.dac.gov.in/dashboard,Legacy Dashboard,legacy_shc_dashboard.csv,Government programme progress data,India - 33 States/UT records,Not verified,Number of samples/cards,Not verified separately,2026-12-26,Raw CSV retained; supplementary SHC programme progress analysis only.
