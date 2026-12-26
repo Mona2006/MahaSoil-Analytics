@@ -197,7 +197,7 @@ http://localhost:8501
 **Explore the interactive MahaSoil Analytics dashboard:**
 
 **🌱 Open Live Dashboard**
-
+https://mahasoil-analytics.streamlit.app/
 **GitHub Repository:** MahaSoil-Analytics
 
 ---
