@@ -192,6 +192,14 @@ http://localhost:8501
 **Academic Year:** 2026–2027  
 **Geographical Scope:** Maharashtra, India
 
+## 🚀 Live Dashboard
+
+**Explore the interactive MahaSoil Analytics dashboard:**
+
+**🌱 Open Live Dashboard**
+
+**GitHub Repository:** MahaSoil-Analytics
+
 ---
 
 ## 📜 License
