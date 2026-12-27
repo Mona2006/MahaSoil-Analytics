@@ -22,6 +22,8 @@ MahaSoil Analytics analyzes real-world soil datasets to explore geographical var
 - Present findings through interactive dashboards and visualizations.
 - Support data-driven understanding of soil quality and fertility.
 
+## Technology Used: Python, Pandas, NumPy, Matplotlib, Seaborn, Streamlit. ##
+
 ## ❓ Key Research Questions
 
 **Q1. Soil pH and NPK Analysis**
