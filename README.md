@@ -130,7 +130,7 @@ MahaSoil-Analytics/
 ### Step 1: Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/MahaSoil-Analytics.git
+git clone https://github.com/Mona2006/MahaSoil-Analytics.git
 ```
 
 ### Step 2: Navigate to the project directory
@@ -190,7 +190,7 @@ http://localhost:8501
 
 **Project Name:** MahaSoil Analytics  
 **Domain:** Data Analytics and Data Visualization  
-**Course:** B.E. Information Technology  
+**Course:** B.Tech in Information Technology  
 **Academic Year:** 2026–2027  
 **Geographical Scope:** Maharashtra, India
 
