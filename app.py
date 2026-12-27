@@ -408,13 +408,9 @@ st.markdown(
     "### Maharashtra Soil Quality and Fertility Analysis"
 )
 
-st.markdown(
-    "An interactive dashboard for exploring soil nutrients, "
-    "fertility patterns, pH, electrical conductivity and "
-    "micronutrient hotspots across Maharashtra."
-)
 
-st.divider()
+
+
 
 
 # ==========================================
@@ -425,10 +421,12 @@ st.sidebar.title("🌱 MahaSoil Analytics")
 
 st.sidebar.markdown("---")
 
+
 page = st.sidebar.radio(
     "Dashboard Navigation",
     [
         "Overview",
+        "Project Story",
         "Micronutrient Analysis",
         "Macro Nutrient Analysis",
         "Soil pH & EC Analysis",
@@ -438,11 +436,13 @@ page = st.sidebar.radio(
     ]
 )
 
+
 st.sidebar.markdown("---")
 
 st.sidebar.caption(
     "Soil Quality and Fertility Analysis | Maharashtra"
 )
+
 
 
 # ==========================================
@@ -462,43 +462,25 @@ if page == "Overview":
 
     with col1:
         if not village_data.empty:
-            st.metric(
-                "Village Records",
-                f"{len(village_data):,}"
-            )
+            st.metric("Village Records", f"{len(village_data):,}")
         else:
             st.metric("Village Records", "N/A")
 
     with col2:
-        if (
-            not village_data.empty
-            and "district_name" in village_data.columns
-        ):
-            st.metric(
-                "Districts",
-                village_data["district_name"].nunique()
-            )
+        if not village_data.empty and "district_name" in village_data.columns:
+            st.metric("Districts", village_data["district_name"].nunique())
         else:
             st.metric("Districts", "N/A")
 
     with col3:
-        if (
-            not village_data.empty
-            and "nutrient_name" in village_data.columns
-        ):
-            st.metric(
-                "Nutrients",
-                village_data["nutrient_name"].nunique()
-            )
+        if not village_data.empty and "nutrient_name" in village_data.columns:
+            st.metric("Nutrients", village_data["nutrient_name"].nunique())
         else:
             st.metric("Nutrients", "N/A")
 
     with col4:
         if not hotspot_data.empty:
-            st.metric(
-                "Hotspot Records",
-                f"{len(hotspot_data):,}"
-            )
+            st.metric("Hotspot Records", f"{len(hotspot_data):,}")
         else:
             st.metric("Hotspot Records", "N/A")
 
@@ -539,6 +521,219 @@ if page == "Overview":
     if not yearly_macro.empty:
         st.subheader("Yearly Macro Nutrient Summary")
         show_table(yearly_macro)
+
+
+# ==========================================
+# 10. PROJECT STORY PAGE
+# ==========================================
+
+elif page == "Project Story":
+
+    st.header("🌱 The Story of Maharashtra's Soil")
+
+    st.write(
+        "Soil is one of the most important natural resources "
+        "for agriculture. Its nutrient composition, pH level "
+        "and moisture conditions influence soil fertility."
+    )
+
+    st.write(
+        "MahaSoil Analytics explores soil quality and fertility "
+        "patterns across Maharashtra using real-world soil "
+        "nutrient and soil moisture datasets."
+    )
+
+    st.divider()
+
+    st.subheader("Maharashtra Soil at a Glance")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric(
+            "Neutral Soil pH",
+            "95.22%",
+            help="Percentage of records classified as Neutral."
+        )
+
+    with col2:
+        st.metric(
+            "Low Nitrogen",
+            "85.84%",
+            help="Percentage of nitrogen records in the Low category."
+        )
+
+    with col3:
+        st.metric(
+            "Nutrient Hotspots",
+            "3,467",
+            help="Village-level statistical hotspot records."
+        )
+
+    st.divider()
+
+    st.subheader("1. Understanding the Problem")
+
+    st.write(
+        "Variations in soil nutrients, pH and moisture can "
+        "affect agricultural soil conditions. Understanding "
+        "these variations can help identify areas that may "
+        "require further investigation and soil management."
+    )
+
+    st.subheader("2. Exploring the Data")
+
+    st.write(
+        "The project uses government soil nutrient records "
+        "and Maharashtra soil moisture observations. "
+        "The datasets were inspected, cleaned and analyzed "
+        "to identify meaningful patterns."
+    )
+
+    st.divider()
+
+    st.subheader("3. What Did the Analysis Reveal?")
+
+    st.markdown("### Question 1: Soil pH and NPK Distribution")
+
+    st.write(
+        "The analysis showed that 95.22% of soil pH records "
+        "were classified as Neutral. Nitrogen showed a "
+        "significant Low category share of 85.84%. "
+        "Phosphorus was mainly Medium at 53.39%, while "
+        "Potassium was mainly High at 66.41%."
+    )
+
+    st.info(
+        "These results represent the distribution of recorded "
+        "soil categories, not direct numerical correlations "
+        "between pH and nutrient concentrations."
+    )
+
+    st.markdown("#### Soil Nutrient Category Distribution")
+
+    nutrient_story_data = pd.DataFrame({
+        "Nutrient": ["Nitrogen", "Phosphorus", "Potassium"],
+        "Low": [85.84, 21.55, 4.30],
+        "Medium": [12.70, 53.39, 29.28],
+        "High": [1.46, 25.07, 66.41]
+    })
+
+    st.bar_chart(
+        nutrient_story_data.set_index("Nutrient")
+    )
+
+    st.caption(
+        "Percentage distribution of Low, Medium and High "
+        "nutrient categories."
+    )
+
+    st.markdown("### Question 2: Soil Moisture Across Locations")
+
+    st.write(
+        "District-wise analysis showed differences in average "
+        "soil moisture. Nanded recorded the highest district "
+        "average at 32.55, followed by Nagpur at 32.51. "
+        "Monthly average moisture increased from 15.48 in "
+        "January to 41.20 in September 2020."
+    )
+
+    st.markdown("#### Monthly Soil Moisture Trend (2020)")
+
+    monthly_story_data = pd.DataFrame({
+        "Month": [
+            "January", "February", "March",
+            "April", "May", "June",
+            "July", "August", "September"
+        ],
+        "Average Soil Moisture": [
+            15.48, 14.77, 16.68, 19.54,
+            21.94, 34.65, 40.17, 40.56, 41.20
+        ]
+    })
+
+    st.line_chart(
+        monthly_story_data.set_index("Month")
+    )
+
+    st.caption(
+        "Source: Maharashtra soil moisture observations, 2020. "
+        "Values represent monthly average soil moisture."
+    )
+    st.markdown("### Question 3: Unusual Soil Parameter Variations")
+
+    st.write(
+        "The micronutrient analysis identified statistical "
+        "outliers in copper and manganese deficiency records. "
+        "Using the IQR method, 3,467 village-level hotspot "
+        "records were identified after applying the minimum "
+        "record threshold."
+    )
+
+    st.warning(
+        "Statistical hotspots indicate unusual patterns in "
+        "the dataset. They should not be treated as confirmed "
+        "agronomic deficiency thresholds."
+    )
+
+    st.markdown("#### Micronutrient Hotspot Distribution")
+
+    hotspot_story_data = pd.DataFrame({
+        "Micronutrient": ["Copper", "Manganese"],
+        "Hotspot Records": [1973, 1494]
+    })
+
+    st.bar_chart(
+        hotspot_story_data.set_index("Micronutrient")
+    )
+
+    st.caption(
+        "Copper: 1,973 hotspot records | "
+        "Manganese: 1,494 hotspot records."
+    )
+
+    st.divider()
+
+
+    st.subheader("4. Key Findings")
+
+    st.markdown("""
+    - Neutral soil pH was the dominant recorded category.
+    - Low nitrogen was common in the analyzed nutrient records.
+    - Soil moisture varied across districts and months.
+    - Copper and manganese showed statistical deficiency hotspots.
+    """)
+
+    st.subheader("5. Recommendations")
+
+    st.markdown("""
+    - Encourage regular soil testing across agricultural areas.
+    - Give attention to locations with higher recorded nutrient deficiencies.
+    - Monitor soil moisture patterns across districts and seasons.
+    - Use location-specific soil information when planning nutrient management.
+    - Conduct further field investigations before making agricultural decisions.
+    """)
+
+    st.divider()
+
+    st.subheader("6. Conclusion")
+
+    st.write(
+        "MahaSoil Analytics demonstrates how data analysis "
+        "and visualization can help explore soil quality and "
+        "fertility patterns across Maharashtra. The findings "
+        "highlight differences in nutrient categories, soil "
+        "moisture and micronutrient deficiency records. "
+        "The dashboard provides an analytical starting point "
+        "for understanding soil conditions and supporting "
+        "further investigation."
+    )
+
+    st.success(
+        "From raw soil data to meaningful insights — "
+        "MahaSoil Analytics turns data into a story."
+    )
+
 
 
 # ==========================================
@@ -756,7 +951,6 @@ elif page == "Soil pH & NPK Comparison":
         "These results show category distribution, not direct "
         "laboratory measurements or statistical correlation."
     )
-
     if not q1_data.empty:
 
         show_table(
