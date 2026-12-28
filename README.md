@@ -186,7 +186,6 @@ The dashboard should open at:
 - DiCRA Maharashtra soil-moisture dataset.
 - Soil Health Card Legacy Dashboard: https://soilhealth.dac.gov.in/dashboard
 
-*Add the exact original download/catalogue URLs for the nutrient and moisture datasets before submission.*
 
 ## 👩‍💻 Project Information
 
