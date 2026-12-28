@@ -109,8 +109,8 @@ The model output is an estimate based on historical records, not a laboratory so
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd MahaSoil_Analytics
+git clone https://github.com/Mona2006/MahaSoil-Analytics.git
+cd MahaSoil-Analytics
 ```
 
 ### 2. Install dependencies
