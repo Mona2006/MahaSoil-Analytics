@@ -1,212 +1,201 @@
 # 🌱 MahaSoil Analytics
 ### Maharashtra Soil Quality and Fertility Analysis Dashboard
 
-MahaSoil Analytics is a data-driven project designed to analyze soil quality, fertility, nutrient deficiencies, and soil moisture patterns across Maharashtra, India.
-
-The project uses Python, Pandas, Matplotlib, Seaborn, Plotly, and Streamlit to transform agricultural soil datasets into meaningful insights through statistical analysis and interactive visualizations.
-
----
-
 ## 📌 Project Overview
 
-Soil quality plays an important role in agricultural productivity and sustainable farming. Understanding soil nutrient levels, pH categories, and moisture variations can help identify potential soil fertility challenges.
+MahaSoil Analytics is a data-driven project developed to analyze soil quality, fertility, nutrient deficiencies and soil moisture patterns across Maharashtra, India.
 
-MahaSoil Analytics analyzes real-world soil datasets to explore geographical variations, identify nutrient deficiency hotspots, and understand soil moisture patterns across Maharashtra.
+The project combines data analytics, statistical analysis, interactive visualizations and machine learning to transform soil datasets into meaningful insights.
 
-## 🎯 Project Objectives
+It also includes a machine-learning model that estimates nutrient deficiency percentages using historical village-level records.
 
-- Analyze soil pH and NPK nutrient category distributions.
-- Study district-wise soil moisture variations.
-- Identify unusual variations in soil parameters.
-- Detect potential micronutrient deficiency hotspots.
-- Present findings through interactive dashboards and visualizations.
-- Support data-driven understanding of soil quality and fertility.
+## 🎯 Objectives
 
-## ❓ Key Research Questions
-
-**Q1. Soil pH and NPK Analysis**
-
-What is the distribution of soil pH categories and Nitrogen, Phosphorus, and Potassium levels?
-
-**Q2. Soil Moisture Analysis**
-
-How does soil moisture vary across different districts and months in Maharashtra?
-
-**Q3. Soil Parameter Variation**
-
-Which soil parameters show unusual variations across agricultural locations, and where are potential micronutrient deficiency hotspots?
-
-## 📊 Dataset Information
-
-The project uses real-world agricultural datasets.
-
-| Dataset | Description |
-|---|---|
-| Soil Nutrient Analysis | Soil nutrient category and sample-count information |
-| Soil Moisture Maharashtra 2020 | Soil moisture observations across Maharashtra |
-| Micronutrient Analysis | Village-level nutrient deficiency information |
-
-**Geographical Scope:** Maharashtra, India
-
-**Data Sources:**
-- India Data Portal – Soil Nutrient Analysis
-- DiCRA (Data in Climate Resilient Agriculture) – Soil Moisture
-- Government agricultural soil-health data
-
-*Add the verified original dataset URLs here before final submission.*
+- Analyze soil nutrient levels and fertility patterns.
+- Study soil pH and NPK distributions.
+- Perform district-wise and monthly soil moisture analysis.
+- Identify micronutrient deficiency hotspots.
+- Compare multiple machine-learning regression algorithms.
+- Predict estimated nutrient deficiency percentages.
+- Present insights through an interactive dashboard.
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Programming and analysis |
-| Pandas | Data cleaning and manipulation |
-| NumPy | Numerical operations |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
-| Plotly | Interactive charts |
-| Streamlit | Interactive dashboard |
-| Jupyter Notebook | Data analysis and experimentation |
+- Python
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Plotly
+- Scikit-learn
+- Streamlit
+- SciPy
+- Joblib
 
-## 🔍 Project Methodology
-
-1. **Data Collection:** Collected agricultural soil nutrient and moisture datasets.
-2. **Data Inspection:** Examined dataset dimensions, columns, data types, missing values, and duplicates.
-3. **Data Cleaning:** Handled invalid records, duplicate observations, and data-quality issues.
-4. **Exploratory Data Analysis:** Applied descriptive statistics and distribution analysis.
-5. **Statistical Analysis:** Used correlation analysis, standard deviation, and the Interquartile Range (IQR) method.
-6. **Data Visualization:** Created charts to understand soil nutrient distributions, moisture trends, and deficiency patterns.
-7. **Dashboard Development:** Integrated the analysis into an interactive Streamlit application.
-
-## 📈 Key Analysis and Visualizations
-
-### 1. Soil pH and NPK Distribution
-- Soil pH category distribution.
-- Nitrogen, Phosphorus, and Potassium category analysis.
-- Nutrient-level percentage comparison.
-
-### 2. District-wise Soil Moisture Analysis
-- District-wise average soil moisture.
-- Monthly soil moisture trend.
-- District-level moisture distribution using boxplots.
-- Correlation heatmap of moisture measurements.
-
-### 3. Micronutrient Deficiency Analysis
-- Nutrient deficiency comparison.
-- Village-level deficiency hotspot identification.
-- IQR-based statistical outlier analysis.
-- District-wise nutrient deficiency patterns.
-
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
-MahaSoil-Analytics/
+MahaSoil_Analytics/
 │
 ├── app.py
+├── prepare_ml_dataset.py
+├── train_ml_models.py
+├── optimize_ml_model.py
+├── evaluate_ml_model.py
 ├── requirements.txt
 ├── README.md
-├── 01_Dataset_Design.ipynb
 │
-└── data/
-    ├── raw/
-    │   ├── government/
-    │   └── ...
-    │
-    ├── processed/
-    │   ├── maharashtra_soil_nutrients_clean.csv
-    │   ├── soil_moisture_clean.csv
-    │   ├── q1_soil_ph_npk_distribution.csv
-    │   ├── q1_soil_ph_npk_percentage.csv
-    │   ├── q2_district_soil_moisture.csv
-    │   └── ...
-    │
-    └── metadata/
+├── data/
+│   ├── raw/
+│   │   └── government/
+│   └── processed/
+│       ├── soil-nutrient-analysis.csv
+│       ├── soil_moisture_clean.csv
+│       └── village_nutrient_deficiency.csv
+│
+├── models/
+│   └── best_soil_deficiency_model.joblib
+│
+└── reports/
+    ├── ml_model_comparison.csv
+    ├── model_evaluation_summary.csv
+    └── charts/
 ```
 
-## 💻 Installation and Setup
+## 📊 Main Dashboard Features
 
-### Step 1: Clone the repository
+1. Overview – Project summary and key information.
+2. Project Story – Analytical findings and insights.
+3. Micronutrient Analysis – Micronutrient deficiency analysis.
+4. Macro Nutrient Analysis – Macronutrient distribution.
+5. Soil pH & EC Analysis – Soil acidity and electrical conductivity.
+6. Soil pH & NPK Comparison – Comparison of soil pH and NPK categories.
+7. Hotspot Explorer – Identification of unusual deficiency patterns.
+8. Data Explorer – Interactive dataset exploration.
+9. Soil Deficiency Prediction – Machine-learning-based deficiency estimation.
+
+## 🤖 Machine Learning Implementation
+
+The project uses village-level micronutrient records to calculate deficiency percentages.
+
+**Input features:**
+- Year
+- District
+- Block
+- Nutrient
+
+**Target variable:**
+- Nutrient deficiency percentage
+
+### Algorithms Compared
+
+- Dummy Regressor
+- Linear Regression
+- Decision Tree Regressor
+- Random Forest Regressor
+
+### Final Random Forest Evaluation
+
+| Metric | Result |
+|---|---:|
+| MAE | 17.9741 |
+| RMSE | 25.5766 |
+| R² Score | 0.6036 |
+
+Random Forest achieved the best reported performance among the four evaluated models.
+
+The model output is an estimate based on historical records, not a laboratory soil-test result or an agronomic diagnosis.
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/MahaSoil-Analytics.git
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd MahaSoil_Analytics
 ```
 
-### Step 2: Navigate to the project directory
+### 2. Install dependencies
 
 ```bash
-cd MahaSoil-Analytics
+python -m pip install -r requirements.txt
 ```
 
-### Step 3: Install dependencies
+### 3. Prepare the ML dataset
 
 ```bash
-pip install -r requirements.txt
+python prepare_ml_dataset.py
 ```
 
-### Step 4: Run the Streamlit dashboard
+### 4. Train the ML models
+
+```bash
+python train_ml_models.py
+```
+
+### 5. Optimize the model
+
+```bash
+python optimize_ml_model.py
+```
+
+### 6. Evaluate the model
+
+```bash
+python evaluate_ml_model.py
+```
+
+### 7. Run the dashboard
 
 ```bash
 python -m streamlit run app.py
 ```
 
-### Step 5: Open the dashboard
+The dashboard should open at:
 
-Open the local URL displayed in your terminal, usually:
+`http://localhost:8501`
 
-```text
-http://localhost:8501
-```
+**Note:** The processed datasets and trained model must be available at their expected project paths before running the dashboard. If you already have the saved model, you do not need to retrain it just to launch the dashboard.
 
-## 📌 Important Findings
+## 📈 Key Findings
 
-- Soil pH category counts were predominantly classified as Neutral in the analyzed government dataset.
-- Nitrogen had a high proportion of Low-category counts.
-- Soil moisture averages varied across Maharashtra districts.
-- Monthly soil moisture averages increased during the observed monsoon-season months.
-- Copper and Manganese showed statistically identified deficiency hotspots in the village-level analysis.
-
-*These findings describe the analyzed datasets and should not be interpreted as proof of agricultural causation.*
+- Nitrogen records show a high proportion in the Low category.
+- Phosphorus records are predominantly in the Medium category.
+- Potassium records are predominantly in the High category.
+- Nanded and Nagpur show high average soil moisture in the analyzed dataset.
+- Monthly average soil moisture increases during the available monsoon-period observations.
+- Copper and Manganese were identified in the statistical hotspot analysis.
 
 ## ⚠️ Limitations
 
-- The datasets cover different geographical and temporal scopes.
-- The soil moisture dataset covers January to September 2020, not the entire year.
-- Nutrient category counts do not represent direct numerical nutrient concentrations.
-- Statistical outliers identified using IQR are not automatically agronomic deficiency thresholds.
-- The analysis identifies patterns and associations, not causal relationships.
+- Analysis depends on the coverage and quality of available datasets.
+- Nutrient categories and counts are not equivalent to direct laboratory concentrations.
+- ML predictions are estimates and require field validation.
+- Statistical hotspots do not automatically represent official agronomic deficiency classifications.
 
 ## 🚀 Future Scope
 
-- Integrate additional years of soil data.
-- Include rainfall and weather information.
-- Develop district-level soil fertility comparison tools.
-- Add interactive geographical maps.
-- Explore machine learning models for soil-quality classification.
-- Provide location-specific agricultural insights.
+- Integrate updated soil-testing datasets.
+- Add more environmental and agricultural features.
+- Improve prediction performance with independent validation.
+- Add downloadable analytical reports.
+- Deploy the dashboard online.
+- Expand the analysis to additional regions and years.
+
+## 📚 Data Sources
+
+- Government soil nutrient analysis dataset.
+- DiCRA Maharashtra soil-moisture dataset.
+- Soil Health Card Legacy Dashboard: https://soilhealth.dac.gov.in/dashboard
+
+*Add the exact original download/catalogue URLs for the nutrient and moisture datasets before submission.*
 
 ## 👩‍💻 Project Information
 
-**Project Name:** MahaSoil Analytics  
-**Domain:** Data Analytics and Data Visualization  
-**Course:** B.E. Information Technology  
+**Project:** MahaSoil Analytics  
+**Department:** Information Technology  
+**Class:** T.Y. B.Tech.  
 **Academic Year:** 2026–2027  
-**Geographical Scope:** Maharashtra, India
-
-## 🚀 Live Dashboard
-
-**Explore the interactive MahaSoil Analytics dashboard:**
-
-**🌱 Open Live Dashboard**
-https://mahasoil-analytics.streamlit.app/
-
-**GitHub Repository:** MahaSoil-Analytics
+**Institution:** Zeal College of Engineering and Research, Pune
 
 ---
 
-## 📜 License
-
-This project is developed for academic and educational purposes.
-
----
-
-⭐ If you find this project useful, consider giving the repository a star!
+**MahaSoil Analytics – Turning Soil Data into Meaningful Insights.** 🌱

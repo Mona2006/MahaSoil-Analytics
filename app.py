@@ -1,7 +1,7 @@
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+import joblib
 from pathlib import Path
 
 # ==========================================
@@ -266,6 +266,25 @@ q1_percentage = get_data(
     "q1_soil_ph_npk_percentage.csv",
     DATA_DIR
 )
+# ==========================================
+# MACHINE LEARNING DATA AND MODEL
+# ==========================================
+
+ml_data = get_data(
+    "village_nutrient_deficiency.csv",
+    DATA_DIR
+)
+
+MODEL_PATH = BASE_DIR / "models" / "best_soil_deficiency_model.joblib"
+
+try:
+    soil_model = joblib.load(MODEL_PATH)
+    model_loaded = True
+
+except Exception as error:
+    soil_model = None
+    model_loaded = False
+    st.error(f"Unable to load ML model: {error}")
 
 # ==========================================
 # 6. HELPER FUNCTIONS
@@ -432,10 +451,10 @@ page = st.sidebar.radio(
         "Soil pH & EC Analysis",
         "Soil pH & NPK Comparison",
         "Hotspot Explorer",
-        "Data Explorer"
+        "Data Explorer",
+        "Soil Deficiency Prediction"
     ]
 )
-
 
 st.sidebar.markdown("---")
 
@@ -1106,6 +1125,158 @@ elif page == "Data Explorer":
             "This dataset is empty or unavailable."
         )
 
+
+# ==========================================
+# 16. SOIL DEFICIENCY PREDICTION
+# ==========================================
+
+elif page == "Soil Deficiency Prediction":
+
+    st.header("🌱 Soil Nutrient Deficiency Prediction")
+
+    st.write(
+        "Use the trained Random Forest machine learning model "
+        "to estimate the nutrient deficiency percentage "
+        "for a selected location in Maharashtra."
+    )
+
+    st.divider()
+
+    if not model_loaded:
+        st.error("The trained machine learning model is unavailable.")
+
+    elif ml_data.empty:
+        st.error("The ML dataset is unavailable.")
+
+    else:
+
+        st.subheader("Select Location and Nutrient")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+
+            year_options = sorted(
+                ml_data["year"].dropna().unique(),
+                key=str
+            )
+
+            selected_year = st.selectbox(
+                "Select Year",
+                year_options
+            )
+
+            year_filtered = ml_data[
+                ml_data["year"] == selected_year
+            ]
+
+            district_options = sorted(
+                year_filtered["district_name"]
+                .dropna()
+                .unique()
+            )
+
+            selected_district = st.selectbox(
+                "Select District",
+                district_options
+            )
+
+        with col2:
+
+            district_filtered = year_filtered[
+                year_filtered["district_name"] == selected_district
+            ]
+
+            block_options = sorted(
+                district_filtered["block_name"]
+                .dropna()
+                .unique()
+            )
+
+            selected_block = st.selectbox(
+                "Select Block",
+                block_options
+            )
+
+            block_filtered = district_filtered[
+                district_filtered["block_name"] == selected_block
+            ]
+
+            nutrient_options = sorted(
+                block_filtered["nutrient_name"]
+                .dropna()
+                .unique()
+            )
+
+            selected_nutrient = st.selectbox(
+                "Select Nutrient",
+                nutrient_options
+            )
+
+        st.divider()
+
+        if st.button("Predict Soil Deficiency", type="primary"):
+
+            input_data = pd.DataFrame({
+                "year": [selected_year],
+                "district_name": [selected_district],
+                "block_name": [selected_block],
+                "nutrient_name": [selected_nutrient]
+            })
+
+            try:
+
+                prediction = soil_model.predict(input_data)[0]
+
+                st.subheader("Prediction Result")
+
+                st.metric(
+                    "Estimated Nutrient Deficiency",
+                    f"{prediction:.2f}%"
+                )
+
+                if prediction >= 70:
+                    st.warning(
+                        "The model estimates a relatively high "
+                        "nutrient deficiency percentage. "
+                        "Further soil testing is recommended."
+                    )
+
+                elif prediction >= 40:
+                    st.info(
+                        "The model estimates a moderate "
+                        "nutrient deficiency percentage."
+                    )
+
+                else:
+                    st.success(
+                        "The model estimates a relatively "
+                        "low nutrient deficiency percentage."
+                    )
+
+                st.progress(
+                    min(max(float(prediction), 0.0), 100.0) / 100.0
+                )
+
+                st.caption(
+                    "This is a machine-learning estimate based on "
+                    "historical village-level records. It is not "
+                    "a laboratory soil test result or an agronomic diagnosis."
+                )
+
+                st.write("**Selected Input Details**")
+
+                st.dataframe(
+                    input_data,
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+            except Exception as error:
+
+                st.error(
+                    f"Prediction failed: {error}"
+                )
 
 # ==========================================
 # 16. FOOTER
