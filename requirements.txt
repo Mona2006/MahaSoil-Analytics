@@ -1,11 +1,10 @@
-
-streamlit
-pandas
-numpy
+streamlit==1.69.0
+pandas==3.1.0
+numpy==2.4.6
 plotly
 matplotlib
 seaborn
-scikit-learn
-scipy
+scikit-learn==1.9.1
+scipy==1.17.1
 openpyxl
-joblib
+joblib==1.6.0
